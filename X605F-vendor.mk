@@ -16,7 +16,6 @@
 
 PRODUCT_COPY_FILES += \
     vendor/lenovo/X605F/proprietary/bin/dpmd:system/bin/dpmd \
-    vendor/lenovo/X605F/proprietary/bin/iwpriv:system/bin/iwpriv \
     vendor/lenovo/X605F/proprietary/bin/wfdservice:system/bin/wfdservice \
     vendor/lenovo/X605F/proprietary/etc/dpm/dpm.conf:system/etc/dpm/dpm.conf \
     vendor/lenovo/X605F/proprietary/etc/firmware/A96T316_fw.bin:system/etc/firmware/A96T316_fw.bin \
