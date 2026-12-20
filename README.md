@@ -6,4 +6,4 @@ The makefiles come from [AndroidBlobs](https://github.com/AndroidBlobs/vendor_le
 
 The validation job checks the downloaded files against the copy rules used by the build. No ROM is installed or published here.
 
-The original copy rule for `bin/iwpriv` has no corresponding blob. The device product already lists the source-built tool. Do not copy a second binary over it.
+The original copy rule for `bin/iwpriv` has no corresponding blob. The companion device tree adds a source-built iwpriv for the init scripts. Do not copy a second binary over it.
