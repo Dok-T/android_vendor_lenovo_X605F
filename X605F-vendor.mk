@@ -2806,15 +2806,15 @@ PRODUCT_PACKAGES += \
     libgpustats \
     libsdm-disp-vndapis \
     libthermalclient \
-    com.quicinc.cne.api@1.0 \
-    com.quicinc.cne.api@1.1 \
-    com.quicinc.cne.constants@1.0 \
-    com.quicinc.cne.constants@2.0 \
-    com.quicinc.cne.constants@2.1 \
-    com.quicinc.cne.server@2.0 \
-    com.quicinc.cne.server@2.1 \
-    com.quicinc.cne.server@2.2 \
-    com.quicinc.cne.server@2.3 \
+    com.quicinc.cne.api@1.0_vendor \
+    com.quicinc.cne.api@1.1_vendor \
+    com.quicinc.cne.constants@1.0_vendor \
+    com.quicinc.cne.constants@2.0_vendor \
+    com.quicinc.cne.constants@2.1_vendor \
+    com.quicinc.cne.server@2.0_vendor \
+    com.quicinc.cne.server@2.1_vendor \
+    com.quicinc.cne.server@2.2_vendor \
+    com.quicinc.cne.server@2.3_vendor \
     QtiTelephonyService \
     SoterService \
     datastatusnotification \

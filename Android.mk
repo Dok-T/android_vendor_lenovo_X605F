@@ -188,8 +188,11 @@ LOCAL_MODULE_SUFFIX := .so
 LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
+# The *_vendor CNE modules below install the same files as their /system
+# counterparts. LOCAL_MODULE_STEM keeps the stock file names.
 include $(CLEAR_VARS)
-LOCAL_MODULE := com.quicinc.cne.api@1.0
+LOCAL_MODULE := com.quicinc.cne.api@1.0_vendor
+LOCAL_MODULE_STEM := com.quicinc.cne.api@1.0
 LOCAL_MODULE_OWNER := lenovo
 LOCAL_SRC_FILES := proprietary/vendor/lib64/com.quicinc.cne.api@1.0.so
 LOCAL_MULTILIB := 64
@@ -200,7 +203,8 @@ LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := com.quicinc.cne.api@1.1
+LOCAL_MODULE := com.quicinc.cne.api@1.1_vendor
+LOCAL_MODULE_STEM := com.quicinc.cne.api@1.1
 LOCAL_MODULE_OWNER := lenovo
 LOCAL_SRC_FILES := proprietary/vendor/lib64/com.quicinc.cne.api@1.1.so
 LOCAL_MULTILIB := 64
@@ -211,7 +215,8 @@ LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := com.quicinc.cne.constants@1.0
+LOCAL_MODULE := com.quicinc.cne.constants@1.0_vendor
+LOCAL_MODULE_STEM := com.quicinc.cne.constants@1.0
 LOCAL_MODULE_OWNER := lenovo
 LOCAL_SRC_FILES := proprietary/vendor/lib64/com.quicinc.cne.constants@1.0.so
 LOCAL_MULTILIB := 64
@@ -222,7 +227,8 @@ LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := com.quicinc.cne.constants@2.0
+LOCAL_MODULE := com.quicinc.cne.constants@2.0_vendor
+LOCAL_MODULE_STEM := com.quicinc.cne.constants@2.0
 LOCAL_MODULE_OWNER := lenovo
 LOCAL_SRC_FILES := proprietary/vendor/lib64/com.quicinc.cne.constants@2.0.so
 LOCAL_MULTILIB := 64
@@ -233,7 +239,8 @@ LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := com.quicinc.cne.constants@2.1
+LOCAL_MODULE := com.quicinc.cne.constants@2.1_vendor
+LOCAL_MODULE_STEM := com.quicinc.cne.constants@2.1
 LOCAL_MODULE_OWNER := lenovo
 LOCAL_SRC_FILES := proprietary/vendor/lib64/com.quicinc.cne.constants@2.1.so
 LOCAL_MULTILIB := 64
@@ -244,7 +251,8 @@ LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := com.quicinc.cne.server@2.0
+LOCAL_MODULE := com.quicinc.cne.server@2.0_vendor
+LOCAL_MODULE_STEM := com.quicinc.cne.server@2.0
 LOCAL_MODULE_OWNER := lenovo
 LOCAL_SRC_FILES := proprietary/vendor/lib64/com.quicinc.cne.server@2.0.so
 LOCAL_MULTILIB := 64
@@ -255,7 +263,8 @@ LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := com.quicinc.cne.server@2.1
+LOCAL_MODULE := com.quicinc.cne.server@2.1_vendor
+LOCAL_MODULE_STEM := com.quicinc.cne.server@2.1
 LOCAL_MODULE_OWNER := lenovo
 LOCAL_SRC_FILES := proprietary/vendor/lib64/com.quicinc.cne.server@2.1.so
 LOCAL_MULTILIB := 64
@@ -266,7 +275,8 @@ LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := com.quicinc.cne.server@2.2
+LOCAL_MODULE := com.quicinc.cne.server@2.2_vendor
+LOCAL_MODULE_STEM := com.quicinc.cne.server@2.2
 LOCAL_MODULE_OWNER := lenovo
 LOCAL_SRC_FILES := proprietary/vendor/lib64/com.quicinc.cne.server@2.2.so
 LOCAL_MULTILIB := 64
@@ -277,7 +287,8 @@ LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := com.quicinc.cne.server@2.3
+LOCAL_MODULE := com.quicinc.cne.server@2.3_vendor
+LOCAL_MODULE_STEM := com.quicinc.cne.server@2.3
 LOCAL_MODULE_OWNER := lenovo
 LOCAL_SRC_FILES := proprietary/vendor/lib64/com.quicinc.cne.server@2.3.so
 LOCAL_MULTILIB := 64

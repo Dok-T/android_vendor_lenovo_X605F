@@ -2,7 +2,7 @@
 
 Place this tree at `vendor/lenovo/X605F` and run `bash fetch-blobs.sh` once from this directory. The script checks the Git tree ID before installing files. It refuses to overwrite an existing extraction.
 
-The makefiles come from [AndroidBlobs](https://github.com/AndroidBlobs/vendor_lenovo_X605F/tree/dcbe10c605a06eaa5346814d20ddd342d5d6b172) for tab5_m10_row_wifi, Android 9 PKQ1.190319.001. The exact S210097 firmware match has not been established. Proprietary binaries are excluded from this repository and CI artifacts. Use only with rights to the firmware. For a local dump use the companion device tree's extract-files.sh in a LineageOS 16.0 workspace instead.
+The makefiles come from [AndroidBlobs](https://github.com/AndroidBlobs/vendor_lenovo_X605F/tree/dcbe10c605a06eaa5346814d20ddd342d5d6b172) for tab5_m10_row_wifi, Android 9 PKQ1.190319.001. The exact S210097 firmware match has not been established. Proprietary binaries are excluded from this repository and CI artifacts. The nine CNE HIDL libraries shipped in both /system/lib64 and /vendor/lib64 are byte-identical in this dump. Their vendor modules use a `_vendor` suffix with `LOCAL_MODULE_STEM`, so both copies keep their stock file names. Use only with rights to the firmware. For a local dump use the companion device tree's extract-files.sh in a LineageOS 16.0 workspace instead.
 
 The validation job checks the downloaded files against the copy rules used by the build. No ROM is installed or published here.
 
