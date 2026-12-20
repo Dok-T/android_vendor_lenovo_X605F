@@ -1,0 +1,29 @@
+name: X605F vendor verification
+on:
+  push:
+    branches: [main, lineage-16.0]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash -n fetch-blobs.sh && bash fetch-blobs.sh
+      - name: Validate proprietary copy sources
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          paths = set(re.findall(r'vendor/lenovo/X605F/(proprietary/[^:\s]+):', Path('X605F-vendor.mk').read_text()))
+          missing = sorted(p for p in paths if not Path(p).is_file())
+          print(len(paths), 'copy sources, missing', len(missing))
+          for path in missing[:60]:
+              print(path)
+          if not paths or missing:
+              raise SystemExit(1)
+          PY
