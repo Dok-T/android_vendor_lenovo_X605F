@@ -15,5 +15,8 @@ git -C "$tmp" fetch --no-tags --depth=1 https://github.com/AndroidBlobs/vendor_l
 test "$(git -C "$tmp" rev-parse FETCH_HEAD:proprietary)" = "$tree"
 git -C "$tmp" checkout -q FETCH_HEAD -- proprietary
 test -s "$tmp/proprietary/vendor/lib64/hw/vulkan.msm8953.so" || test -s "$tmp/proprietary/vendor/lib64/libadsprpc.so"
+# Fixup, as LineageOS extract-utils blob fixups do: some stock XML declare version 2.0, which the
+# build's xmllint check refuses ("Unsupported version '2.0'"). The content is XML 1.0.
+grep -rlZ --include='*.xml' '<?xml version="2.0"' "$tmp/proprietary" | xargs -0 -r sed -i 's/<?xml version="2.0"/<?xml version="1.0"/'
 mv "$tmp/proprietary" .
 echo "X605F vendor tree $tree"
