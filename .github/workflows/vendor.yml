@@ -27,3 +27,52 @@ jobs:
           if not paths or missing:
               raise SystemExit(1)
           PY
+  # Rolling prerelease of the branch (latest-<branch>), as LibreHU publishes its kernels and apps. The proprietary
+  # files stay out of it, as out of the repository: fetch-blobs.sh downloads them at build time.
+  release:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref_name }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prerelease of the branch (latest-<branch>)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          TAG="latest-$BRANCH"
+          NAME="r${GITHUB_RUN_NUMBER}-${GITHUB_SHA::9}"
+          mkdir -p dist
+          printf 'version=%s\nbranch=%s\ncommit=%s\nrun=%s\ndate=%s\n' "$NAME" "$BRANCH" "$GITHUB_SHA" \
+            "$GITHUB_RUN_NUMBER" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > dist/release.txt
+          grep -o 'vendor/lenovo/X605F/proprietary/[^:[:space:]]*' X605F-vendor.mk | sed 's#^vendor/lenovo/X605F/##' | sort -u > dist/copy-sources.txt
+          {
+            echo "TB-X605F vendor makefiles, branch \`$BRANCH\`, build $GITHUB_RUN_NUMBER (commit ${GITHUB_SHA::9}): $(git log -1 --pretty=%s)"
+            echo
+            echo "Makefiles only: the Lenovo and Qualcomm proprietary files are not in this release. fetch-blobs.sh downloads them at build time."
+            echo "The device repository pins this tree by commit."
+            echo
+            echo "- \`copy-sources.txt\`: the $(wc -l < dist/copy-sources.txt) proprietary files the build copies"
+            echo "- \`release.txt\`: version, branch, commit, run and date"
+          } > notes.md
+          (cd dist && sha256sum copy-sources.txt release.txt > SHA256SUMS)
+          # Tag moved to the commit built (git tag -f + git push -f at LibreHU), through the API: no Git credentials kept
+          if gh api "repos/$GH_REPO/git/refs/tags/$TAG" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true >/dev/null
+          else
+            gh api -X POST "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "Vendor $BRANCH $NAME" --notes-file notes.md --prerelease
+          else
+            gh release create "$TAG" --title "Vendor $BRANCH $NAME" --notes-file notes.md --prerelease --verify-tag
+          fi
+          gh release upload "$TAG" dist/* --clobber

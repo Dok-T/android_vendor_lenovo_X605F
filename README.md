@@ -4,6 +4,6 @@ Place this tree at `vendor/lenovo/X605F` and run `bash fetch-blobs.sh` once from
 
 The makefiles come from [AndroidBlobs](https://github.com/AndroidBlobs/vendor_lenovo_X605F/tree/dcbe10c605a06eaa5346814d20ddd342d5d6b172) for tab5_m10_row_wifi, Android 9 PKQ1.190319.001. The exact S210097 firmware match has not been established. Proprietary binaries are excluded from this repository and CI artifacts. The nine CNE HIDL libraries shipped in both /system/lib64 and /vendor/lib64 are byte-identical in this dump. Their vendor modules use a `_vendor` suffix with `LOCAL_MODULE_STEM`, so both copies keep their stock file names. Use only with rights to the firmware. For a local dump use the companion device tree's extract-files.sh in a LineageOS 16.0 workspace instead.
 
-The validation job checks the downloaded files against the copy rules used by the build. No ROM is installed or published here.
+The validation job checks the downloaded files against the copy rules used by the build. After it passes, the `latest-<branch>` prerelease is updated, as LibreHU publishes its trees: makefiles snapshot, list of copied files and checksums, without any proprietary file. No ROM is installed here.
 
 The original copy rule for `bin/iwpriv` has no corresponding blob. The companion device tree adds a source-built iwpriv for the init scripts. Do not copy a second binary over it.
