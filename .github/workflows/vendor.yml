@@ -1,7 +1,7 @@
 name: X605F vendor verification
 on:
   push:
-    branches: [main, lineage-16.0]
+    branches: [lineage-17.1]
   workflow_dispatch:
 permissions:
   contents: read
