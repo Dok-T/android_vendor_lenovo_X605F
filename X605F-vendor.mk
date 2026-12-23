@@ -248,10 +248,6 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/X605F/proprietary/lib64/vendor.qti.ims.rcsconfig@1.0.so:system/lib64/vendor.qti.ims.rcsconfig@1.0.so \
     vendor/lenovo/X605F/proprietary/lib64/vendor.qti.imsrtpservice@1.0.so:system/lib64/vendor.qti.imsrtpservice@1.0.so \
     vendor/lenovo/X605F/proprietary/lib64/vendor.qti.latency@2.0.so:system/lib64/vendor.qti.latency@2.0.so \
-    vendor/lenovo/X605F/proprietary/vendor/app/FSKAREN/lib/arm64/libHandsInkRecognizer.so:$(TARGET_COPY_OUT_VENDOR)/app/FSKAREN/lib/arm64/libHandsInkRecognizer.so \
-    vendor/lenovo/X605F/proprietary/vendor/app/FSKAREN/lib/arm64/libkaren.so:$(TARGET_COPY_OUT_VENDOR)/app/FSKAREN/lib/arm64/libkaren.so \
-    vendor/lenovo/X605F/proprietary/vendor/app/FSKAREN/oat/arm64/FSKAREN.odex:$(TARGET_COPY_OUT_VENDOR)/app/FSKAREN/oat/arm64/FSKAREN.odex \
-    vendor/lenovo/X605F/proprietary/vendor/app/FSKAREN/oat/arm64/FSKAREN.vdex:$(TARGET_COPY_OUT_VENDOR)/app/FSKAREN/oat/arm64/FSKAREN.vdex \
     vendor/lenovo/X605F/proprietary/vendor/bin/ATFWD-daemon:$(TARGET_COPY_OUT_VENDOR)/bin/ATFWD-daemon \
     vendor/lenovo/X605F/proprietary/vendor/bin/DR_AP_Service:$(TARGET_COPY_OUT_VENDOR)/bin/DR_AP_Service \
     vendor/lenovo/X605F/proprietary/vendor/bin/KmInstallKeybox:$(TARGET_COPY_OUT_VENDOR)/bin/KmInstallKeybox \
@@ -2825,19 +2821,9 @@ PRODUCT_PACKAGES += \
     ims \
     qcrilmsgtunnel \
     ConnectionSecurityService \
-    FSKAREN \
     LenovoLoggerPannel \
     PowerOffAlarm \
     SSGTelemetryService \
-    Theme_Aqua \
-    Theme_DecoCute \
-    Theme_DecoKira \
-    Theme_JapaneseStyle \
-    Theme_Pretty \
-    Theme_Sf \
-    Theme_Stylish \
-    Theme_ToyBox \
-    Theme_Wood \
     TimeService \
     TrustZoneAccessService \
     WfdCommon
