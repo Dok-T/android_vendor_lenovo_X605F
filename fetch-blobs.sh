@@ -18,5 +18,10 @@ test -s "$tmp/proprietary/vendor/lib64/hw/vulkan.msm8953.so" || test -s "$tmp/pr
 # Fixup, as LineageOS extract-utils blob fixups do: some stock XML declare version 2.0, which the
 # build's xmllint check refuses ("Unsupported version '2.0'"). The content is XML 1.0.
 grep -rlZ --include='*.xml' '<?xml version="2.0"' "$tmp/proprietary" | xargs -0 -r sed -i 's/<?xml version="2.0"/<?xml version="1.0"/'
+# The front camera has a flash: the notification LED, that the kernel drives as the flash of a PMIC (leds-x605f-flash.c).
+# The camera service asks the kernel for a flash only when the module names one. The rear camera has none.
+config="$tmp/proprietary/vendor/etc/camera/camera_config.xml"
+sed -i 's|^\([[:blank:]]*\)<Position>FRONT</Position>|\1<FlashName>pmic</FlashName>\n&|' "$config"
+test "$(grep -c '<FlashName>pmic</FlashName>' "$config")" = "$(($(grep -c '<Position>FRONT</Position>' "$config") + 1))"
 mv "$tmp/proprietary" .
 echo "X605F vendor tree $tree"
