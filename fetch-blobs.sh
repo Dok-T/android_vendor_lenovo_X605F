@@ -23,5 +23,7 @@ grep -rlZ --include='*.xml' '<?xml version="2.0"' "$tmp/proprietary" | xargs -0 
 config="$tmp/proprietary/vendor/etc/camera/camera_config.xml"
 sed -i 's|^\([[:blank:]]*\)<Position>FRONT</Position>|\1<FlashName>pmic</FlashName>\n&|' "$config"
 test "$(grep -c '<FlashName>pmic</FlashName>' "$config")" = "$(($(grep -c '<Position>FRONT</Position>' "$config") + 1))"
+# Lenovo's camera HAL refuses every flash mode, whatever the camera
+python3 -I fix-camera-flash.py "$tmp/proprietary/vendor/lib/hw/camera.msm8953.so"
 mv "$tmp/proprietary" .
 echo "X605F vendor tree $tree"
