@@ -34,5 +34,18 @@ for lib in lib lib64; do
   patchelf --add-needed libcutils_shim.so "$tmp/proprietary/$lib/libdpmframework.so"
   patchelf --print-needed "$tmp/proprietary/$lib/libdpmframework.so" | grep -qx libcutils_shim.so
 done
+# Display: libsdmcore and hwcomposer.qcom are built from the LineageOS 22.2 sources, where a layer takes 3104 bytes.
+# Lenovo's Android 9 libsdmextension was built for 2072 bytes: it reads empty layers and refuses every composition, even
+# by the GPU alone (error 2, "Composition strategies exhausted"). Use the copy that LineageOS 22.2 ships with the same
+# sources for the msm8937 and msm8953 family (Xiaomi mithorium-common), and its libscalar.
+muppets=e264bd19f6158e9882efa1d7afe28e34bfd8ee4d
+while read -r sum name; do
+  curl -fsSL --retry 3 -o "$tmp/proprietary/vendor/lib64/$name" \
+    "https://raw.githubusercontent.com/TheMuppets/proprietary_vendor_xiaomi_mithorium-common/$muppets/proprietary/vendor/lib64/$name"
+  echo "$sum  $tmp/proprietary/vendor/lib64/$name" | sha256sum -c --quiet
+done <<'EOF'
+c9fef375b7425dc619e4a107322401f58d7557f8504ef496e7e4f8ced76a8d66 libsdmextension.so
+25137b1b2b2ce0c76f4641062b9805b2d9a340b617c23154c592542e7587f4ad libscalar.so
+EOF
 mv "$tmp/proprietary" .
 echo "X605F vendor tree $tree"

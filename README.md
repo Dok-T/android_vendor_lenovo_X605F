@@ -12,6 +12,10 @@ For Android 15, it also changes two more files, and needs `patchelf`:
 
 - `pm-service`: `fix-pm-service.py` lets it start, although it keeps its Binder object on the stack.
 - `libdpmframework.so`: it loads `libcutils_shim` of LineageOS, which has the two functions that `libcutils` lost.
+- `libsdmextension.so` and `libscalar.so` (64-bit): the copies of
+  [TheMuppets, mithorium-common](https://github.com/TheMuppets/proprietary_vendor_xiaomi_mithorium-common/tree/e264bd19f6158e9882efa1d7afe28e34bfd8ee4d),
+  made for the display sources of LineageOS 22.2. The copy of Lenovo refuses every image there. The display module of
+  Lenovo (`hwcomposer.msm8953.so`) and the 32-bit extension are not installed.
 
 The validation job checks the downloaded files against the copy rules used by the build. After it passes, the `latest-<branch>` prerelease is updated, as LibreHU publishes its trees: makefiles snapshot, list of copied files and checksums, without any proprietary file. No ROM is installed here.
 
