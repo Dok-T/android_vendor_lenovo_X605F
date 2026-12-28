@@ -6,7 +6,7 @@ The makefiles come from [AndroidBlobs](https://github.com/AndroidBlobs/vendor_le
 
 LineageOS 22.2 is Android 15. The proprietary files stay the Android 9 ones, from the same dump. `Android.mk` turns the `<uses-library>` check off for the Lenovo apps (`LOCAL_ENFORCE_USES_LIBRARIES`): they are not compiled in advance, and their libraries are not known to the build.
 
-`fetch-blobs.sh` also gives the front camera its flash back: name in `camera_config.xml`, and `fix-camera-flash.py` for the camera HAL.
+`fetch-blobs.sh` also gives the front camera its flash back: name in `camera_config.xml`, and `fix-camera.py` for the camera HAL. The same script turns on HAL3, that Lenovo had switched off in the code: Android 15 no longer has HAL1.
 
 For Android 15, it also changes two more files, and needs `patchelf`:
 

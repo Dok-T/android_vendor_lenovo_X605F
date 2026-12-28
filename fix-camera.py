@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Give Lenovo's camera HAL its flash back: fix-camera-flash.py <camera.msm8953.so>
+"""Correct Lenovo's camera HAL, front flash and HAL3: fix-camera.py <camera.msm8953.so>
+
+Flash
 
 Lenovo replaced the body of QCameraParameters::setFlash(const char *) by the log "Invalid flash value,tab5_m10 not support
 flash" and an error, for every camera: the mode chosen in the camera app was lost. This writes the code of Qualcomm
 again, in the same place: look up the mode, keep it in mFlashValue, record the parameter. updateFlash() then sends it.
 The compiler knew that the old body used no argument, so its three callers do not pass any. The one that follows the app
 gets them. The two others lose the call: initDefaultParameters(), where the constructor already chose "off", and
-updateFlashMode(), a tuning tool, which goes on to its error message as before."""
+updateFlashMode(), a tuning tool, which goes on to its error message as before.
+
+HAL3
+QCamera2Factory reads persist.camera.HAL3.enabled, then ignores it: Lenovo compiled "version 1.0" for every camera. The
+rest of Qualcomm's HAL3 is there: cameraDeviceOpen() has its branch, getCamInfo() announces the version 3.4. Android 15
+no longer has HAL1 and refused both cameras. This writes the version 3.0 in the table, which selects that branch."""
 import hashlib
 import sys
 
 STOCK = '075c4007924b80a4b3e136fe8d6f06b6dd0962ad82e8e2d937cc29c06de73835'
-FIXED = 'f621bdc70e60d34f36fc10c7df9a70087e06861de7b782ff1da6d0c72b695f25'
-# Offset in the file: old bytes, new bytes (Thumb-2)
+FIXED = '43e437c594de78b8b101afe994bc9a26c4f954073017b2feac069777159a8b36'
 # Offset in the file, old bytes, new bytes (Thumb-2)
 CHANGES = [
     # setFlash(const char *): addresses are 0x1000 above the offsets
@@ -32,6 +38,8 @@ CHANGES = [
     # initDefaultParameters(), updateFlashMode(): bl to nop
     (0xaaf88, '16f0daff', 'aff30080'),
     (0xacf06, '15f01bf8', 'aff30080'),
+    # QCamera2Factory(): mov.w r1, #CAMERA_DEVICE_API_VERSION_1_0 (0x100) to 3_0 (0x300)
+    (0x4b3f2, '4ff48071', '4ff44071'),
 ]
 
 
@@ -48,7 +56,7 @@ def main(path):
         sys.exit(f'{path}: unexpected result')
     with open(path, 'wb') as f:
         f.write(data)
-    print(f'{path}: front flash enabled')
+    print(f'{path}: front flash and HAL3 enabled')
 
 
 if __name__ == '__main__':

@@ -24,8 +24,8 @@ grep -rlZ --include='*.xml' '<?xml version="2.0"' "$tmp/proprietary" | xargs -0 
 config="$tmp/proprietary/vendor/etc/camera/camera_config.xml"
 sed -i 's|^\([[:blank:]]*\)<Position>FRONT</Position>|\1<FlashName>pmic</FlashName>\n&|' "$config"
 test "$(grep -c '<FlashName>pmic</FlashName>' "$config")" = "$(($(grep -c '<Position>FRONT</Position>' "$config") + 1))"
-# Lenovo's camera HAL refuses every flash mode, whatever the camera
-python3 -I fix-camera-flash.py "$tmp/proprietary/vendor/lib/hw/camera.msm8953.so"
+# Lenovo's camera HAL refuses every flash mode, and only offers HAL1, which Android 15 no longer has
+python3 -I fix-camera.py "$tmp/proprietary/vendor/lib/hw/camera.msm8953.so"
 # Peripheral manager: RefBase of Android 15 stops it, because it keeps its Binder object on the stack
 python3 -I fix-pm-service.py "$tmp/proprietary/vendor/bin/pm-service"
 # Data port mapper: Android 15 has no strdup8to16() and strndup16to8() in libcutils. LineageOS keeps them in
