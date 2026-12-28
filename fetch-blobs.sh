@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 set -euo pipefail
 cd "$(dirname "$0")"
+command -v patchelf > /dev/null || { echo "patchelf is missing (apt install patchelf)" >&2; exit 1; }
 rev=dcbe10c605a06eaa5346814d20ddd342d5d6b172
 tree=39e9cea8992d4e8056e912475dd0dafda233d707
 if [[ -e proprietary || -L proprietary ]]; then
@@ -25,5 +26,13 @@ sed -i 's|^\([[:blank:]]*\)<Position>FRONT</Position>|\1<FlashName>pmic</FlashNa
 test "$(grep -c '<FlashName>pmic</FlashName>' "$config")" = "$(($(grep -c '<Position>FRONT</Position>' "$config") + 1))"
 # Lenovo's camera HAL refuses every flash mode, whatever the camera
 python3 -I fix-camera-flash.py "$tmp/proprietary/vendor/lib/hw/camera.msm8953.so"
+# Peripheral manager: RefBase of Android 15 stops it, because it keeps its Binder object on the stack
+python3 -I fix-pm-service.py "$tmp/proprietary/vendor/bin/pm-service"
+# Data port mapper: Android 15 has no strdup8to16() and strndup16to8() in libcutils. LineageOS keeps them in
+# libcutils_shim (hardware/lineage/compat, in device.mk).
+for lib in lib lib64; do
+  patchelf --add-needed libcutils_shim.so "$tmp/proprietary/$lib/libdpmframework.so"
+  patchelf --print-needed "$tmp/proprietary/$lib/libdpmframework.so" | grep -qx libcutils_shim.so
+done
 mv "$tmp/proprietary" .
 echo "X605F vendor tree $tree"

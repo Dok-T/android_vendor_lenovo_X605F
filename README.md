@@ -8,6 +8,11 @@ LineageOS 22.2 is Android 15. The proprietary files stay the Android 9 ones, fro
 
 `fetch-blobs.sh` also gives the front camera its flash back: name in `camera_config.xml`, and `fix-camera-flash.py` for the camera HAL.
 
+For Android 15, it also changes two more files, and needs `patchelf`:
+
+- `pm-service`: `fix-pm-service.py` lets it start, although it keeps its Binder object on the stack.
+- `libdpmframework.so`: it loads `libcutils_shim` of LineageOS, which has the two functions that `libcutils` lost.
+
 The validation job checks the downloaded files against the copy rules used by the build. After it passes, the `latest-<branch>` prerelease is updated, as LibreHU publishes its trees: makefiles snapshot, list of copied files and checksums, without any proprietary file. No ROM is installed here.
 
 The original copy rule for `bin/iwpriv` has no corresponding blob. The companion device tree adds a source-built iwpriv for the init scripts. Do not copy a second binary over it.
