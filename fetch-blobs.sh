@@ -38,6 +38,10 @@ done
 # Lenovo's Android 9 libsdmextension was built for 2072 bytes: it reads empty layers and refuses every composition, even
 # by the GPU alone (error 2, "Composition strategies exhausted"). Use the copy that LineageOS 22.2 ships with the same
 # sources for the msm8937 and msm8953 family (Xiaomi mithorium-common), and its libscalar.
+# Same story for libsdm-color, which reads the panel calibration of Lenovo (qdcm_calib_data_*.xml). The 22.2 sources give
+# it the panel name at byte 744 and the feature versions at byte 1000 (field pixel_formats). Lenovo's library reads them
+# at 737 and 996: it finds no calibration, gives no colour mode and refuses every colour matrix ("Apply PCC for
+# SetTransform FAILED"), so the night light is drawn by the GPU.
 muppets=e264bd19f6158e9882efa1d7afe28e34bfd8ee4d
 while read -r sum name; do
   curl -fsSL --retry 3 -o "$tmp/proprietary/vendor/lib64/$name" \
@@ -46,6 +50,7 @@ while read -r sum name; do
 done <<'EOF'
 c9fef375b7425dc619e4a107322401f58d7557f8504ef496e7e4f8ced76a8d66 libsdmextension.so
 25137b1b2b2ce0c76f4641062b9805b2d9a340b617c23154c592542e7587f4ad libscalar.so
+b46130a00b485e91f6a015a06015dfd88938384e018db4a5fafc9e94bfb724f8 libsdm-color.so
 EOF
 mv "$tmp/proprietary" .
 echo "X605F vendor tree $tree"
