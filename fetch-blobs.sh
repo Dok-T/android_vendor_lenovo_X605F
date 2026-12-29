@@ -32,8 +32,13 @@ python3 -I fix-pm-service.py "$tmp/proprietary/vendor/bin/pm-service"
 # libcutils_shim (hardware/lineage/compat, in device.mk).
 for lib in lib lib64; do
   patchelf --add-needed libcutils_shim.so "$tmp/proprietary/$lib/libdpmframework.so"
-  patchelf --print-needed "$tmp/proprietary/$lib/libdpmframework.so" | grep -qx libcutils_shim.so
+  patchelf --print-needed "$tmp/proprietary/$lib/libdpmframework.so" | grep -x libcutils_shim.so > /dev/null
 done
+# Launch boost: Lenovo also sets sched_spill_nr_run and sched_restrict_cluster_spill, of the scheduler of the 3.18
+# kernel. The 4.19 has neither, so each launch wrote six errors. The rest of the boost stays.
+boosts="$tmp/proprietary/vendor/etc/perf/perfboostsconfig.xml"
+sed -i 's/, 0x40C2C000, 0x1, 0x40C34000, 0x0" /" /' "$boosts"
+if grep -q -e 0x40C2C000 -e 0x40C34000 "$boosts"; then echo "The launch boost has changed" >&2; exit 1; fi
 # Display: libsdmcore and hwcomposer.qcom are built from the LineageOS 22.2 sources, where a layer takes 3104 bytes.
 # Lenovo's Android 9 libsdmextension was built for 2072 bytes: it reads empty layers and refuses every composition, even
 # by the GPU alone (error 2, "Composition strategies exhausted"). Use the copy that LineageOS 22.2 ships with the same
