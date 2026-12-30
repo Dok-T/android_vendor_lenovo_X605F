@@ -6,6 +6,8 @@ The makefiles come from [AndroidBlobs](https://github.com/AndroidBlobs/vendor_le
 
 LineageOS 17.1 is Android 10. The proprietary files stay the Android 9 ones, from the same dump.
 
+`fix-time-daemon.py` corrects a fault of the time service: on some boots it refused all its clients, and one of them, `qseecomd`, could stop.
+
 The validation job checks the downloaded files against the copy rules used by the build. After it passes, the `latest-<branch>` prerelease is updated, as LibreHU publishes its trees: makefiles snapshot, list of copied files and checksums, without any proprietary file. No ROM is installed here.
 
 The original copy rule for `bin/iwpriv` has no corresponding blob. The companion device tree adds a source-built iwpriv for the init scripts. Do not copy a second binary over it.
