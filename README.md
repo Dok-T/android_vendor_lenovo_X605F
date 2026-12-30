@@ -8,7 +8,7 @@ LineageOS 22.2 is Android 15. The proprietary files stay the Android 9 ones, fro
 
 `fetch-blobs.sh` also gives the front camera its flash back: name in `camera_config.xml`, and `fix-camera.py` for the camera HAL. The same script turns on HAL3, that Lenovo had switched off in the code: Android 15 no longer has HAL1.
 
-For Android 15, it also changes two more files, and needs `patchelf`:
+For Android 15, it also changes these files, and needs `patchelf`:
 
 - `pm-service`: `fix-pm-service.py` lets it start, although it keeps its Binder object on the stack.
 - `libdpmframework.so`: it loads `libcutils_shim` of LineageOS, which has the two functions that `libcutils` lost.
@@ -17,6 +17,8 @@ For Android 15, it also changes two more files, and needs `patchelf`:
   made for the display sources of LineageOS 22.2. The copies of Lenovo refuse every image there, and every colour matrix.
   The calibration of the panels stays the one of Lenovo. The display module of
   Lenovo (`hwcomposer.msm8953.so`) and the 32-bit extension are not installed.
+
+`fix-time-daemon.py` corrects a fault of the time service that exists on every Android version: on some boots it refused all its clients, and one of them, `qseecomd`, could stop.
 
 The validation job checks the downloaded files against the copy rules used by the build. After it passes, the `latest-<branch>` prerelease is updated, as LibreHU publishes its trees: makefiles snapshot, list of copied files and checksums, without any proprietary file. No ROM is installed here.
 

@@ -28,6 +28,9 @@ test "$(grep -c '<FlashName>pmic</FlashName>' "$config")" = "$(($(grep -c '<Posi
 python3 -I fix-camera.py "$tmp/proprietary/vendor/lib/hw/camera.msm8953.so"
 # Peripheral manager: RefBase of Android 15 stops it, because it keeps its Binder object on the stack
 python3 -I fix-pm-service.py "$tmp/proprietary/vendor/bin/pm-service"
+# Time service: it calls accept() with a length that it never sets, so it refuses every client on some boots. Its
+# client qseecomd then stopped while it served Widevine.
+python3 -I fix-time-daemon.py "$tmp/proprietary/vendor/bin/time_daemon"
 # Data port mapper: Android 15 has no strdup8to16() and strndup16to8() in libcutils. LineageOS keeps them in
 # libcutils_shim (hardware/lineage/compat, in device.mk).
 for lib in lib lib64; do
