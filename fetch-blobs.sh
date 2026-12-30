@@ -25,5 +25,8 @@ sed -i 's|^\([[:blank:]]*\)<Position>FRONT</Position>|\1<FlashName>pmic</FlashNa
 test "$(grep -c '<FlashName>pmic</FlashName>' "$config")" = "$(($(grep -c '<Position>FRONT</Position>' "$config") + 1))"
 # Lenovo's camera HAL refuses every flash mode, whatever the camera
 python3 -I fix-camera-flash.py "$tmp/proprietary/vendor/lib/hw/camera.msm8953.so"
+# Time service: it calls accept() with a length that it never sets, so it refuses every client on some boots. Its
+# client qseecomd can then stop while it serves Widevine.
+python3 -I fix-time-daemon.py "$tmp/proprietary/vendor/bin/time_daemon"
 mv "$tmp/proprietary" .
 echo "X605F vendor tree $tree"
